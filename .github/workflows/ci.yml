@@ -1,0 +1,14 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install ansible ansible-lint
+      - run: ansible-galaxy collection install ansible.posix community.general
+      - run: ansible-playbook --syntax-check -i inventory.ini playbook.yml
+      - run: ansible-lint playbook.yml
